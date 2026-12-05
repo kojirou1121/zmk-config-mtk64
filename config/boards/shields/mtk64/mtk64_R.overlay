@@ -40,3 +40,12 @@
 };
 
 &xiao_serial { status = "disabled"; };
+/*
+ * ★ チャタ対策（Rev3 の値を引き継ぐ）。Rev4 はキーを読む部品の名前が kscan0 から default_kscan に変わった。
+ * 押し 10ms、離し 20ms。Rev3 で O の二重入力が残ったときに離しを延ばした値。
+ */
+&default_kscan {
+  debounce-press-ms = <10>;
+  debounce-release-ms = <20>;
+  debounce-scan-period-ms = <1>;
+};

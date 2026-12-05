@@ -1,5 +1,6 @@
 #include "mtk64.dtsi"
 #include "mtk64_trackball.dtsi"
+#include <dt-bindings/zmk/input_transform.h>
 
 / {
     chosen {
@@ -21,7 +22,7 @@
         compatible = "zmk,input-listener";
         status = "okay";
         device = <&trackball_split>;
-        input-processors = <&zip_zxy>, <&zip_aml 6 5000>;
+        input-processors = <&zip_zxy> /* , <&zip_aml 6 5000> */;
 
         snipe {
             layers = <1>;
@@ -31,7 +32,11 @@
 
         scroll {
             layers = <3>;
-            input-processors = <&zip_xy_to_scroll_mapper>, <&zip_scroll_inverter>, <&zip_scroll_scaler 1 64>;
+            input-processors =
+            <&zip_xy_to_scroll_mapper>,
+            <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
+            <&zip_scroll_inverter>,
+            <&zip_scroll_scaler 1 24>;
             process-next;
         };
     };

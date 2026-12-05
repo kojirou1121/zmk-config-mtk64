@@ -157,3 +157,22 @@
         };
     };
 };
+
+/*
+ * ★ ドングルを書き込みモードにするコンボ（ドングル構成だけ）
+ * ドングルはケースの中で XIAO のリセットボタンを押せないので、キー操作で書き込みモードに入れる。
+ * &bootloader を普通のキーに置くと「押した側」（右手・左手）が書き込みモードになってしまう。
+ * コンボから呼ぶと親機（＝ドングル）で動く（ZMK の仕様。docs/keymaps/combos.md）。
+ * 操作: レイヤー1 を押さえたまま、左上の角と右上の角を同時に押す。
+ */
+/ {
+    combos {
+        compatible = "zmk,combos";
+        combo_dongle_bootloader {
+            timeout-ms = <50>;
+            key-positions = <0 11>;
+            layers = <1>;
+            bindings = <&bootloader>;
+        };
+    };
+};

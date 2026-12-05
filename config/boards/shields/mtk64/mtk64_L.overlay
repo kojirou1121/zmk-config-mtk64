@@ -24,11 +24,12 @@
  * CONFIG_ZMK_KSCAN_CHARLIEPLEX_WAIT_BEFORE_INPUTS で読み取りが安定したので、
  * ZMK 標準の値に戻した（2026-10-15）。15ms だと押下が遅れ、速い連打では
  * 離しが成立せず押しっぱなし扱いになっていた。
- * 二重入力（チャタリング）が出たら 8ms / 8ms あたりに上げる。
+ * 2026-11-16: 数時間に数回の二重入力が残ったので、離しだけ 10ms に延ばした。
+ * 押しは 5ms のままなので、押したときの反応の速さは変わらない。
  */
 &kscan0 {
   debounce-press-ms = <5>;
-  debounce-release-ms = <5>;
+  debounce-release-ms = <10>;
   debounce-scan-period-ms = <1>;
 };
 

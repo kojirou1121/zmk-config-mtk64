@@ -33,10 +33,14 @@
 
 &xiao_serial { status = "disabled"; };
 
-/* ★ チャタ対策（右は控えめ） */
+/* ★ チャタ対策
+ * 2026-11-17: WAIT 15µs を入れたあとも O で数時間に数回の二重入力が残ったので、
+ * 離しだけ 20ms に延ばした。押しは 10ms のままなので、押したときの反応は変わらない。
+ * 人が同じキーを打ち直すときは離している時間が 50ms 以上あるので、打ち直しは潰さない。
+ */
 &kscan0 {
   debounce-press-ms = <10>;
-  debounce-release-ms = <10>;
+  debounce-release-ms = <20>;
   debounce-scan-period-ms = <1>;
 };
 
